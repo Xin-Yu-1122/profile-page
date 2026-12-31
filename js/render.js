@@ -116,6 +116,7 @@ export function render(root, d) {
   }).filter(Boolean);
   const body = h('div', { class: 'body' });
   if (t.layout === 'split') {
+    made.forEach(([, el], i) => { el.style.order = i; });
     const pick = side => made.filter(([id]) => t.side.includes(id) === side).map(x => x[1]);
     body.append(h('div', { class: 'col-main' }, pick(false)), h('div', { class: 'col-side' }, pick(true)));
   } else body.append(...made.map(x => x[1]));

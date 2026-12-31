@@ -95,15 +95,14 @@
 [data-theme=timeline] .langs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 48px;text-align:center}
 [data-theme=timeline] .atts{justify-content:center;grid-template-columns:minmax(0,560px)}[data-theme=timeline] .bio{max-width:720px;margin:auto}
 @media (min-width:760px),print{
-  [data-theme=timeline] :is(.jobs,.sec-education .items)::before{left:calc(50% - 1px)}
-  [data-theme=timeline] :is(.jobs,.sec-education .items) .item{width:50%;padding:0 36px 20px 0;text-align:right}
-  [data-theme=timeline] :is(.jobs,.sec-education .items) .item::before{left:auto;right:-8px}
-  [data-theme=timeline] .item .when{text-align:inherit}[data-theme=timeline] .item .logo{justify-self:end;object-position:100%}
-  [data-theme=timeline] :is(.jobs,.sec-education .items) .item:nth-child(even){margin-left:50%;padding:0 0 20px 36px;text-align:left}
-  [data-theme=timeline] :is(.jobs,.sec-education .items) .item:nth-child(even)::before{left:-8px;right:auto}[data-theme=timeline] .item:nth-child(even) .logo{justify-self:start;object-position:0}
-  [data-theme=timeline] :is(.jobs,.sec-education .items) .item+.item{margin-top:-28px}
+  [data-theme=timeline]{--d:200px}
+  [data-theme=timeline] :is(.jobs,.sec-education .items)::before{left:calc(var(--d) + 31px)}
+  [data-theme=timeline] :is(.jobs,.sec-education .items) .item{grid-template-columns:var(--d) auto 1fr;gap:0;padding:0 0 26px}
+  [data-theme=timeline] :is(.jobs,.sec-education .items) .item::before{left:calc(var(--d) + 24px)}
+  [data-theme=timeline] .item .when{grid-area:1/1;text-align:right}[data-theme=timeline] .item .when small{display:block;margin:0}
+  [data-theme=timeline] .item .logo{grid-area:1/2;margin-left:64px}[data-theme=timeline] .item .item-main{grid-area:1/3;margin-left:16px}[data-theme=timeline] .sec-education .item-main,[data-theme=timeline] .logo.none+.item-main{margin-left:64px}
 }
-@media print{[data-theme=timeline]{--bg:#fff}[data-theme=timeline] .hero{padding:0 0 6px}[data-theme=timeline] .avatar{width:100px;margin-bottom:8px}[data-theme=timeline] .name{font-size:32px}[data-theme=timeline] .sec{padding:9px 0}[data-theme=timeline] .sec-title{font-size:17px;margin-bottom:8px}[data-theme=timeline] :is(.jobs,.sec-education .items) .item+.item{margin-top:-14px}[data-theme=timeline] .cover{height:140px;margin-top:10px}[data-theme=timeline] .atts{grid-template-columns:480px!important}}
+@media print{[data-theme=timeline]{--bg:#fff}[data-theme=timeline] .hero{padding:0 0 6px}[data-theme=timeline] .avatar{width:100px;margin-bottom:8px}[data-theme=timeline] .name{font-size:32px}[data-theme=timeline] .sec{padding:9px 0}[data-theme=timeline] .sec-title{font-size:17px;margin-bottom:8px}[data-theme=timeline]{--d:150px}[data-theme=timeline] :is(.jobs,.sec-education .items) .item{padding-bottom:10px}[data-theme=timeline] .cover{height:140px;margin-top:10px}[data-theme=timeline] .atts{grid-template-columns:480px!important}}
 
 /* 方塊拼貼 */
 [data-theme=bento]{--bg:#eceef2;--ink:#16181d;--dim:#5a606c;--line:#e4e7ec;--accent:#3c4bd8}
@@ -117,7 +116,7 @@
 [data-theme=bento] .sec-languages{background:#ffe08a;--dim:#574a18}[data-theme=bento] .sec-conditions{background:#dff3e6;--dim:#3c5a47}
 @media (min-width:760px),print{
   [data-theme=bento] .hero:not(.no-avatar){display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end}[data-theme=bento] .avatar{margin:0;width:220px}[data-theme=bento] .cover{grid-column:1/-1;margin:0}
-  [data-theme=bento] .body{grid-template-columns:repeat(6,1fr);grid-auto-flow:dense}
+  [data-theme=bento] .body{grid-template-columns:repeat(6,1fr)}
   [data-theme=bento] .sec{grid-column:span 3}[data-theme=bento] :is(.sec-experience,.sec-conditions,.sec-bio){grid-column:span 4}[data-theme=bento] :is(.sec-languages,.sec-attachments){grid-column:span 2}
   [data-theme=bento] .sec-experience{grid-column:span 6}[data-theme=bento] .sec-attachments .atts{grid-template-columns:1fr}
 }
@@ -185,11 +184,11 @@
   [data-theme=track] .hero:not(.no-avatar){display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:36px 36px 36px 56px}[data-theme=track] .hero-main{order:-1}[data-theme=track] .avatar{margin:0;width:260px}[data-theme=track] .cover{grid-column:1/-1;margin:0}
   [data-theme=track] .body{display:grid;grid-template-columns:repeat(12,1fr);gap:0 36px}
   [data-theme=track] .sec{grid-column:span 6}[data-theme=track] .sec-experience{grid-column:1/-1}[data-theme=track] .sec-attachments{grid-column:span 5}[data-theme=track] .sec-bio{grid-column:span 7}[data-theme=track] .atts{grid-template-columns:1fr}
-  [data-theme=track] .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:30px 0}
-  [data-theme=track] .job{border-left:0;border-top:2px solid var(--line);padding:22px 22px 0 0}[data-theme=track] .job::before{left:0;top:-8px}
+  [data-theme=track] .industry{display:inline;margin:0}[data-theme=track] :is(.sec-conditions,.sec-languages){break-inside:avoid}
+  [data-theme=track] .jobs{padding-left:7px}[data-theme=track] .job{flex-direction:row;gap:24px;padding:0 0 30px 32px}[data-theme=track] .job:last-child{padding-bottom:0}[data-theme=track] .job .when{width:170px;flex:none}
 }
 @media (min-width:1000px){[data-theme=track] :is(.sec-basics,.sec-education,.sec-conditions,.sec-languages){grid-column:span 3}}
-@media print{[data-theme=track] .hero{border-radius:18px;padding:16px 18px 16px 26px!important}[data-theme=track] .avatar{width:120px;border-radius:14px}[data-theme=track] .name{font-size:36px;margin-bottom:4px}[data-theme=track] .cover{height:110px}[data-theme=track] .sec{padding-top:14px}[data-theme=track] .sec-title{font-size:15px;margin-bottom:5px}[data-theme=track] .total{margin-bottom:12px}[data-theme=track] .jobs{grid-template-columns:repeat(3,1fr);gap:16px 0}[data-theme=track] .job{gap:3px;padding:12px 12px 0 0}[data-theme=track] .sec:not(.sec-experience) .item{padding-bottom:6px}[data-theme=track] :is(.sec-attachments,.sec-bio){grid-column:1/-1}}
+@media print{[data-theme=track] .hero{border-radius:18px;padding:16px 18px 16px 26px!important}[data-theme=track] .avatar{width:120px;border-radius:14px}[data-theme=track] .name{font-size:36px;margin-bottom:4px}[data-theme=track] .cover{height:110px}[data-theme=track] .sec{padding-top:14px}[data-theme=track] .sec-title{font-size:15px;margin-bottom:5px}[data-theme=track] .total{margin-bottom:12px}[data-theme=track] .job{gap:16px;padding:0 0 12px 22px}[data-theme=track] .job .when{width:130px}[data-theme=track] .sec:not(.sec-experience) .item{padding-bottom:6px}[data-theme=track] :is(.sec-attachments,.sec-bio){grid-column:1/-1}}
 
 /* 求職信：自傳是信，其餘是附頁 */
 [data-theme=letter]{--bg:#e6eaf1;--ink:#1f2638;--dim:#58617a;--line:#d8deea;--accent:#2b479c}
@@ -220,12 +219,12 @@
 [data-theme=reel] .item+.item{border-top:1px solid var(--line)}[data-theme=reel] .when{color:var(--accent)}[data-theme=reel] .logo{mix-blend-mode:multiply}
 @media (min-width:760px),print{
   [data-theme=reel] .hero{padding-block:48px 32px}[data-theme=reel] .avatar{width:148px}
-  [data-theme=reel] .body{display:grid;grid-template-columns:minmax(20px,1fr) minmax(0,492px) minmax(0,492px) minmax(20px,1fr);gap:0 56px;grid-auto-flow:dense;margin-inline:-36px;overflow:hidden}
+  [data-theme=reel] .body{display:grid;grid-template-columns:minmax(20px,1fr) minmax(0,492px) minmax(0,492px) minmax(20px,1fr);gap:0 56px;margin-inline:-36px;overflow:hidden}
   [data-theme=reel] .page{overflow-x:clip}
-  [data-theme=reel] .sec{padding:48px 0 0}[data-theme=reel] :is(.sec-experience,.sec-bio){grid-column:2/4}[data-theme=reel] :is(.sec-basics,.sec-languages){grid-column:2}[data-theme=reel] :is(.sec-education,.sec-conditions){grid-column:3}
+  [data-theme=reel] .sec{padding:48px 0 0}[data-theme=reel] :is(.sec-experience,.sec-bio){grid-column:2/4}[data-theme=reel] :is(.sec-basics,.sec-conditions){grid-column:2}[data-theme=reel] :is(.sec-education,.sec-languages){grid-column:3}
   [data-theme=reel] .sec-attachments{grid-column:1/-1;padding:4px max(56px,calc((100% - 1040px)/2)) 56px}
 }
-@media print{[data-theme=reel] .hero{padding:16px 20px;border-radius:14px 14px 0 0}[data-theme=reel] .sec-attachments{margin-top:-1px}[data-theme=reel] .sec-conditions{break-inside:avoid}[data-theme=reel] .avatar{width:84px;border-radius:16px}[data-theme=reel] .name{font-size:29px}[data-theme=reel] .cover{height:100px}[data-theme=reel] .body{grid-template-columns:1fr 1fr;gap:0 28px;margin:0}[data-theme=reel] :is(.sec-experience,.sec-bio){grid-column:1/-1}[data-theme=reel] :is(.sec-basics,.sec-languages){grid-column:1}[data-theme=reel] :is(.sec-education,.sec-conditions){grid-column:2}[data-theme=reel] .sec{padding:10px 0 0}[data-theme=reel] .sec-attachments{padding:0 20px 14px;border-radius:0 0 14px 14px}[data-theme=reel] .qr{color:#fff}[data-theme=reel] .sec-title{font-size:15px;margin-bottom:4px}[data-theme=reel] .item{padding:6px 0}[data-theme=reel] .att:first-child .att-text{font-size:12.5px}}
+@media print{[data-theme=reel] .hero{padding:16px 20px;border-radius:14px 14px 0 0}[data-theme=reel] .sec-attachments{margin-top:-1px}[data-theme=reel] .sec-conditions{break-inside:avoid}[data-theme=reel] .avatar{width:84px;border-radius:16px}[data-theme=reel] .name{font-size:29px}[data-theme=reel] .cover{height:100px}[data-theme=reel] .body{grid-template-columns:1fr 1fr;gap:0 28px;margin:0}[data-theme=reel] :is(.sec-experience,.sec-bio){grid-column:1/-1}[data-theme=reel] :is(.sec-basics,.sec-conditions){grid-column:1}[data-theme=reel] :is(.sec-education,.sec-languages){grid-column:2}[data-theme=reel] .sec{padding:10px 0 0}[data-theme=reel] .sec-attachments{padding:0 20px 14px;border-radius:0 0 14px 14px}[data-theme=reel] .qr{color:#fff}[data-theme=reel] .sec-title{font-size:15px;margin-bottom:4px}[data-theme=reel] .item{padding:6px 0}[data-theme=reel] .att:first-child .att-text{font-size:12.5px}}
 
 /* 手機：經歷的日期移到標題上方 */
 @media screen and (max-width:559px){.item{flex-wrap:wrap}.item>.when{order:-1;width:100%;text-align:left!important}.when small{display:inline;margin-left:.8em}}
@@ -235,3 +234,5 @@
   [data-theme=navy] body{font-size:11.5px;line-height:1.5}[data-theme=navy] .sec{padding-block:7px}[data-theme=navy] .item{padding:6px 0}[data-theme=navy] .kv>div{padding:2px 0}[data-theme=navy] .headline{font-size:11px}[data-theme=navy] .hero{padding:14px 10px}
   [data-theme=bento] :is(.sec-basics,.sec-education,.sec-conditions,.sec-languages,.sec-attachments){break-inside:avoid}
 }
+/* 手機：有側欄的版面改成一欄，照後台設定的區塊順序排（順序由 render.js 給） */
+@media screen and (max-width:759px){.layout-split .body{display:flex;flex-direction:column}.layout-split :is(.col-main,.col-side){display:contents}[data-theme=navy] .col-side .sec{background:var(--accent)}.total{margin-bottom:10px}}

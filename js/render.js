@@ -52,7 +52,7 @@ const parts = {
   conditions: d => d.conditions.some(has) ? kv(d.conditions.filter(has)) : null,
   languages: d => d.languages.length ? h('ul', { class: 'items langs' }, d.languages.map(l => h('li', { class: 'item' },
     h('h3', {}, l.name), h('p', { class: 'meta' }, l.detail)))) : null,
-  attachments: d => { const a = d.attachments.map(attachment).filter(Boolean); return a.length ? h('ul', { class: 'atts' }, a) : null; },
+  attachments: d => { const a = d.attachments.map(a => attachment(a, d.theme === 'reel')).filter(Boolean); return a.length ? h('ul', { class: 'atts' }, a) : null; },
   bio: d => d.bio.trim() ? h('div', { class: 'bio' }, d.bio.split(/\n\s*\n/).map(p => h('p', {}, p.trim()))) : null,
 };
 
@@ -61,13 +61,17 @@ function when(x) {
   return h('p', { class: 'when' }, range, x.duration ? h('small', {}, x.duration) : null);
 }
 
-function attachment(a) {
+function attachment(a, big) {
   const url = safeUrl(a.url || ''); if (!url) return null;
   const id = youtubeId(url), title = a.title || url;
   let player = null;
   if (id) {
     player = h('div', { class: 'player' });
     const img = h('img', { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '', width: 480, height: 360 });
+    if (big) { // 大圖不一定存在，沒有時 YouTube 會回 120px 的替代圖
+      img.addEventListener('load', () => { if (img.naturalWidth <= 120) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; }, { once: true });
+      img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+    }
     player.append(img, h('button', {
       type: 'button', class: 'play', 'aria-label': `播放影片：${title}`,
       onclick() {

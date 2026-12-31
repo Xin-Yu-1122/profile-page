@@ -186,7 +186,7 @@ function editor() {
       return h('div', { style: 'display:grid;gap:12px' }, text('YouTube 或其他網址', a, 'url', { type: 'url', after: say, ph: 'https://youtu.be/…' }), st, text('標題', a, 'title'), text('補充說明', a, 'note'));
     }, a => a.title)]),
     panel('自傳', [heading('bio'), text('內容', data, 'bio', { area: 18, hint: '段落之間空一行。' })]),
-    panel('區塊順序與顯示', [h('p', { class: 'hint' }, '有側欄的版面會在各自的欄位內依這個順序排列。報紙頭版和雜誌專訪固定把自傳放最前面。'), order()]));
+    panel('區塊順序與顯示', [h('p', { class: 'hint' }, '有側欄的版面會在各自的欄位內依這個順序排列。有些版面會固定把重點放最前面：雜誌專訪和求職信是自傳，生涯軌道是工作經驗，影音作品集是附件。'), order()]));
 }
 function order() {
   data.order = [...data.order.filter(s => SECTIONS.includes(s)), ...SECTIONS.filter(s => !data.order.includes(s))];

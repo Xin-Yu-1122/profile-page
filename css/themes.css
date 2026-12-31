@@ -84,7 +84,7 @@
 [data-theme=timeline] .hero{text-align:center;padding:36px 0 20px}[data-theme=timeline] .avatar{width:150px;border-radius:50%;margin:0 auto 18px}
 [data-theme=timeline] .contact{justify-content:center}[data-theme=timeline] .cover{height:220px;margin-top:24px}
 [data-theme=timeline] .sec{padding:28px 0}[data-theme=timeline] .sec-title{font-size:1.5rem;color:var(--accent);text-align:center;margin-bottom:18px}
-[data-theme=timeline] .kv{max-width:560px;margin:auto}[data-theme=timeline] .more summary{margin:auto}
+[data-theme=timeline] .kv>div{display:flex;justify-content:center;gap:16px}[data-theme=timeline] .more summary{margin:auto}
 [data-theme=timeline] .total{text-align:center;margin-bottom:16px}
 [data-theme=timeline] .jobs,[data-theme=timeline] .sec-education .items{position:relative}
 [data-theme=timeline] .jobs::before,[data-theme=timeline] .sec-education .items::before{content:"";position:absolute;inset:0 auto 0 7px;width:2px;background:var(--line)}
@@ -92,10 +92,10 @@
 [data-theme=timeline] :is(.jobs,.sec-education .items) .item::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);outline:2px solid var(--accent)}
 [data-theme=timeline] .when{order:-1;text-align:left;color:var(--accent);font-weight:700}[data-theme=timeline] .when small{display:inline;margin-left:.8em;font-weight:400}
 [data-theme=timeline] .logo{mix-blend-mode:multiply;object-position:0}
-[data-theme=timeline] .langs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 48px;text-align:center}
-[data-theme=timeline] .atts{justify-content:center;grid-template-columns:minmax(0,560px)}[data-theme=timeline] .bio{max-width:720px;margin:auto}
+[data-theme=timeline] .langs{text-align:center}
+[data-theme=timeline] .atts{justify-content:center;grid-template-columns:minmax(0,560px)}[data-theme=timeline] .bio{max-width:720px;margin:auto}@media screen{[data-theme=timeline] .att-text{text-align:center}}
 @media (min-width:760px),print{
-  [data-theme=timeline]{--d:200px}
+  [data-theme=timeline]{--d:240px}
   [data-theme=timeline] :is(.jobs,.sec-education .items)::before{left:calc(var(--d) + 31px)}
   [data-theme=timeline] :is(.jobs,.sec-education .items) .item{grid-template-columns:var(--d) auto 1fr;gap:0;padding:0 0 26px}
   [data-theme=timeline] :is(.jobs,.sec-education .items) .item::before{left:calc(var(--d) + 24px)}

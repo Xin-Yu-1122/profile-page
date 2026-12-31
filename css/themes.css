@@ -98,6 +98,7 @@
 [data-theme=timeline] .atts{justify-content:center;grid-template-columns:minmax(0,560px)}[data-theme=timeline] .bio{max-width:720px;margin:auto}@media screen{[data-theme=timeline] .att-text{text-align:center}}
 @media (min-width:760px),print{
   [data-theme=timeline]{--d:240px}
+  [data-theme=timeline] .sec-education .items{--d:calc(50% - 32px)}
   [data-theme=timeline] :is(.jobs,.sec-education .items)::before{left:calc(var(--d) + 31px)}
   [data-theme=timeline] :is(.jobs,.sec-education .items) .item{grid-template-columns:var(--d) auto 1fr;gap:0;padding:0 0 26px}
   [data-theme=timeline] :is(.jobs,.sec-education .items) .item::before{left:calc(var(--d) + 24px)}

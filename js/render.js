@@ -1,4 +1,4 @@
-import { themeById, loadFonts, SECTIONS } from './themes.js';
+import { themeById, loadFonts, SECTIONS, paletteOf, paletteVars } from './themes.js';
 import { qrSvg } from './qr.js';
 
 export function h(tag, attrs, ...kids) {
@@ -120,7 +120,8 @@ export function render(root, d) {
     const pick = side => made.filter(([id]) => t.side.includes(id) === side).map(x => x[1]);
     body.append(h('div', { class: 'col-main' }, pick(false)), h('div', { class: 'col-side' }, pick(true)));
   } else body.append(...made.map(x => x[1]));
-  document.documentElement.dataset.theme = t.id;
+  const el = document.documentElement; el.dataset.theme = t.css || t.id; el.removeAttribute('style'); delete el.dataset.palette;
+  if (t.id === 'station') { el.dataset.palette = ''; for (const [k, v] of Object.entries(paletteVars(paletteOf(d)))) el.style.setProperty(k, v); }
   root.replaceChildren(h('main', { class: `page layout-${t.layout}` }, hero(d), body));
 }
 

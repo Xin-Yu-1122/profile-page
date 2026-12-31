@@ -1,5 +1,5 @@
 import { h, youtubeId, safeUrl } from './render.js';
-import { THEMES, SECTIONS } from './themes.js';
+import { THEMES, SECTIONS, PALETTES, paletteOf } from './themes.js';
 import { REPO, DATA_PATH } from './config.js';
 import { encryptWithKey, decryptWithKey, encryptWithPassword, decryptWithPassword, toB64 } from './crypto.js';
 
@@ -167,10 +167,21 @@ const pairs = (arr, more) => list(arr, '項目', () => ({ label: '', value: '' }
 const panel = (title, body, open) => h('details', { class: 'panel', name: 'panel', open }, h('summary', {}, title), h('div', { class: 'in' }, body));
 const heading = id => text('這一區的標題', data.titles, id);
 
+// 電視台配色：選一家，或自己改兩個顏色
+function palette() {
+  const box = h('fieldset', { class: 'palette', hidden: data.theme !== 'station' }), pick = p => { data.palette = p; changed(); };
+  const color = (label, k) => { const i = h('input', { type: 'color', value: paletteOf(data)[k], oninput: () => { const { main, accent } = paletteOf(data); pick({ id: 'custom', main, accent, [k]: i.value }); box.querySelectorAll('[type=radio]').forEach(r => { r.checked = false; }); } }); i.dataset.k = k; return h('label', { class: 'color' }, i, label); };
+  box.append(h('legend', {}, '選擇電視台顏色'), h('div', { class: 'stations' }, PALETTES.map(p => {
+    const r = h('input', { type: 'radio', name: 'palette', value: p.id, onchange: () => { pick({ ...p }); box.querySelectorAll('[type=color]').forEach(c => { c.value = p[c.dataset.k]; }); } });
+    r.checked = paletteOf(data).id === p.id; return h('label', { class: 'station' }, r, h('i', { style: `background:linear-gradient(90deg,${p.main} 60%,${p.accent} 0)` }), p.name);
+  })), h('p', { class: 'hint' }, '也可以自己調整顏色：'), h('div', { class: 'tools' }, color('主色', 'main'), color('強調色', 'accent')));
+  return box;
+}
+
 function editor() {
   const grid = (...k) => h('div', { class: 'grid' }, k);
   return h('div', { class: 'edit' },
-    panel('版面設計', h('fieldset', { class: 'themes', 'aria-label': '選擇版面' }, THEMES.map(t => { const r = h('input', { type: 'radio', name: 'theme', value: t.id, onchange: () => { data.theme = t.id; changed(); } }); r.checked = data.theme === t.id; return h('label', { class: 'theme' }, h('img', { src: `themes/${t.id}.webp`, alt: '', loading: 'lazy' }), h('span', {}, t.name, h('small', {}, t.desc)), r); })), true),
+    panel('版面設計', h('fieldset', { class: 'themes', 'aria-label': '選擇版面' }, THEMES.map(t => { const r = h('input', { type: 'radio', name: 'theme', value: t.id, onchange: () => { data.theme = t.id; document.querySelector('.palette').hidden = t.id !== 'station'; changed(); } }); r.checked = data.theme === t.id; const card = h('label', { class: 'theme' }, h('img', { src: `themes/${t.id}.webp`, alt: '', loading: 'lazy' }), h('span', {}, t.name, h('small', {}, t.desc)), r); return t.id === 'station' ? [card, palette()] : card; }).flat()), true),
     panel('姓名、照片與聯絡方式', [text('姓名', data, 'name'), text('姓名下方的介紹', data, 'headline', { area: 3, hint: '每一行會分開顯示。' }),
       h('p', {}, h('b', {}, '大頭照')), picture('大頭照', data, 'avatar', 1000), h('p', {}, h('b', {}, '封面照'), h('span', { class: 'hint' }, '　選填，適合放橫式採訪照')), picture('封面照', data, 'cover', 1600),
       text('電話', data.contact, 'phone', { type: 'tel' }), check('在履歷上顯示電話', () => data.contact.showPhone, v => { data.contact.showPhone = v; }),

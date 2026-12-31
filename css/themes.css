@@ -165,7 +165,7 @@
   [data-theme=folio] .body{padding:40px clamp(32px,6vw,104px) 80px;max-width:900px}
 }
 @media screen and (min-width:760px){[data-theme=folio] .page{background:linear-gradient(90deg,var(--panel) max(290px,38%),transparent 0)}[data-theme=folio] .hero{position:sticky;top:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:40px clamp(28px,5vw,88px)}}
-@media print{[data-theme=folio] .page{grid-template-columns:190px 1fr;background:linear-gradient(90deg,var(--panel) 190px,#fff 0)}[data-theme=folio] .hero{padding:20px 16px}[data-theme=folio] .avatar{padding:5px;border-radius:16px;margin-bottom:14px}[data-theme=folio] .name{font-size:27px;margin-bottom:6px}[data-theme=folio] .headline{font-size:11px}[data-theme=folio] .contact{margin-top:8px}[data-theme=folio] .cover{height:90px;margin-top:12px}[data-theme=folio] .body{padding:0 0 0 24px}[data-theme=folio] .sec{padding:7px 0}[data-theme=folio] .sec-title{font-size:15px;margin-bottom:3px}[data-theme=folio] .item{padding:5px 0}}
+@media print{[data-theme=folio] .page{grid-template-columns:190px 1fr;background:linear-gradient(90deg,var(--panel) 190px,#fff 0)}[data-theme=folio] .hero{padding:20px 14px}[data-theme=folio] .avatar{padding:5px;border-radius:16px;margin-bottom:14px}[data-theme=folio] .name{font-size:27px;margin-bottom:6px}[data-theme=folio] .headline{font-size:10.5px}[data-theme=folio] .contact{margin-top:8px}[data-theme=folio] .cover{height:90px;margin-top:12px}[data-theme=folio] .body{padding:0 0 0 24px}[data-theme=folio] .sec{padding:7px 0}[data-theme=folio] .sec-title{font-size:15px;margin-bottom:3px}[data-theme=folio] .item{padding:5px 0}}
 
 /* 生涯軌道：經歷橫向排開 */
 [data-theme=track]{--bg:#fff;--ink:#26211f;--dim:#6b605b;--line:#ecdcd4;--accent:#b2472a;--soft:#fdf3ee}
@@ -196,7 +196,7 @@
 [data-theme=letter] .page{max-width:880px;background:#fff;padding:32px 22px 48px;margin-block:0}
 [data-theme=letter] .hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;padding-bottom:28px;border-bottom:2px solid var(--accent)}
 [data-theme=letter] .no-avatar{grid-template-columns:1fr}
-[data-theme=letter] .avatar{order:2;width:92px;border-radius:50%}[data-theme=letter] .name{font:600 2.3rem/1.35 var(--serif);letter-spacing:.1em;color:var(--accent);margin-bottom:8px}[data-theme=letter] .headline{font-size:.95rem;color:var(--dim)}
+[data-theme=letter] .avatar{order:2;width:92px;border-radius:50%}[data-theme=letter] .name{font:600 2.3rem/1.35 var(--serif);letter-spacing:.1em;color:var(--accent);margin-bottom:8px}[data-theme=letter] .headline{font-size:.95rem;color:var(--dim)}@media screen and (max-width:480px){[data-theme=letter] .hero{gap:12px}[data-theme=letter] .avatar{width:84px}[data-theme=letter] .headline{font-size:.8125rem}}
 [data-theme=letter] .cover{order:3;grid-column:1/-1;height:200px;border-radius:12px;overflow:hidden}
 [data-theme=letter] .sec{padding-top:36px}[data-theme=letter] .sec-title{font:600 1.2rem/1.4 var(--serif);color:var(--accent);margin-bottom:10px}
 [data-theme=letter] .bio{font:400 1.06rem/2.05 var(--serif)}
